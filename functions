@@ -26,8 +26,10 @@ function disconnect() {
 function cat() {
     if command -v bat &>/dev/null; then
         bat "$@"
+    elif command -v batcat &>/dev/null; then
+        batcat "$@"
     else
-        cat "$@"
+        command cat "$@"
     fi
 }
 
